@@ -28,3 +28,12 @@
 
 # Don't obfuscate model classes used with platform channels
 -keep class com.nishant.sutra.** { *; }
+
+# Suppress warnings for Play Core split-install classes
+# (referenced by Flutter's deferred components engine but not used in this app)
+-dontwarn com.google.android.play.core.splitcompat.**
+-dontwarn com.google.android.play.core.splitinstall.**
+-dontwarn com.google.android.play.core.tasks.**
+
+# Suppress warnings for OkHttp's optional Conscrypt dependency
+-dontwarn org.conscrypt.**
