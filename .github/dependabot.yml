@@ -1,0 +1,31 @@
+version: 2
+updates:
+  - package-ecosystem: "pub"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      # Minor and patch bumps together in one PR
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+      # Majors in their own PR so they get a closer look
+      major:
+        update-types:
+          - "major"
+
+  - package-ecosystem: "gradle"
+    directory: "/android"
+    schedule:
+      interval: "weekly"
+    groups:
+      # Minor and patch bumps together in one PR
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+      # Majors in their own PR so they get a closer look
+      major:
+        update-types:
+          - "major"
